@@ -1,0 +1,219 @@
+/* Weather-specific backgrounds */
+.sunny-bg {
+    background: linear-gradient(to bottom right, #87CEEB, #1E90FF);
+}
+
+/* Weather Animation Styles */
+.weather-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sun {
+    position: absolute;
+    top: 50px;
+    right: 100px;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, #FFDE59, #FFA500);
+    border-radius: 50%;
+    box-shadow: 0 0 50px #FFDE59;
+    animation: pulse 2s infinite alternate;
+}
+
+.clouds {
+    position: absolute;
+    width: 100%;
+    height: 100px;
+    top: 50px;
+}
+
+.cloud {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.9;
+}
+
+.cloud-1 {
+    width: 80px;
+    height: 60px;
+    top: 0;
+    left: 20%;
+    animation: moveCloud 30s linear infinite;
+}
+
+.cloud-2 {
+    width: 120px;
+    height: 80px;
+    top: 20px;
+    left: 50%;
+    animation: moveCloud 40s linear infinite;
+    animation-delay: -10s;
+}
+
+.cloud-3 {
+    width: 60px;
+    height: 40px;
+    top: 40px;
+    left: 70%;
+    animation: moveCloud 50s linear infinite;
+    animation-delay: -5s;
+}
+
+.raindrops {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 2"><path d="M1 0L1.5 1.5" stroke="rgba(255,255,255,0.7)" stroke-width="0.1"/></svg>');
+    background-size: 20px 20px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes moveCloud {
+    0% { transform: translateX(-150px); }
+    100% { transform: translateX(calc(100vw + 150px)); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+
+.rainy-bg {
+    background: linear-gradient(to bottom right, #4B6A88, #1E2A3A);
+}
+
+.cloudy-bg {
+    background: linear-gradient(to bottom right, #A9A9A9, #696969);
+}
+
+.thunderstorm-bg {
+    background: linear-gradient(to bottom right, #2C3E50, #000000);
+}
+
+.snow-bg {
+    background: linear-gradient(to bottom right, #E0F7FA, #B2EBF2);
+}
+
+.mist-bg {
+    background: linear-gradient(to bottom right, #CFD8DC, #90A4AE);
+}
+
+/* Rain animation */
+.rain {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 2"><circle cx="1" cy="1" r="0.5" fill="rgba(255,255,255,0.5)"/></svg>');
+    background-size: 20px 20px;
+    animation: rain 0.5s linear infinite;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes rain {
+    0% { background-position: 0 0; }
+    100% { background-position: 20px 20px; }
+}
+
+/* Snow animation */
+.snow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 2"><circle cx="1" cy="1" r="0.5" fill="white"/></svg>');
+    background-size: 30px 30px;
+    animation: snow 5s linear infinite;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes snow {
+    0% { background-position: 0 0; }
+    100% { background-position: 50px 100px; }
+}
+
+/* Lightning animation */
+.lightning {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(255,255,255,0.3);
+    opacity: 0;
+    pointer-events: none;
+    animation: lightning 8s linear infinite;
+}
+
+@keyframes lightning {
+    0%, 30%, 33%, 63%, 65%, 100% { opacity: 0; }
+    31%, 32%, 64% { opacity: 0.4; }
+}
+
+.weather-card {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.weather-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.08);
+}
+
+.weather-icon {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+    transition: transform 0.3s ease;
+}
+
+.weather-icon:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.search-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+    transform: scale(1.01);
+}
+
+.loading-spinner {
+    border-top-color: #3b82f6;
+    border-right-color: rgba(59, 130, 246, 0.3);
+    border-bottom-color: rgba(59, 130, 246, 0.3);
+    border-left-color: rgba(59, 130, 246, 0.3);
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.temperature-toggle {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.temperature-toggle.active {
+    background-color: #3b82f6;
+    color: white;
+    transform: scale(1.05);
+}
+
+.icon-hover {
+    transition: all 0.3s ease;
+}
+
+.icon-hover:hover {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+}
